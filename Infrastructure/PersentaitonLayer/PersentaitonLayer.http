@@ -1,0 +1,16 @@
+﻿@PersentaitonLayer_HostAddress = http://localhost:5225
+
+
+### Get Product By Id
+@id=0
+GET {{PersentaitonLayer_HostAddress}}/api/Product/{{id}}
+
+### Get All Types
+
+GET {{PersentaitonLayer_HostAddress}}/api/Product/types
+
+### Get All Brands
+
+GET {{PersentaitonLayer_HostAddress}}/api/Product/brands
+
+###
