@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PersistenceLayer
+namespace ServicesLayer
 {
-    public class ProjectReference
+    public class ServiceLayerAssemblyReference
     {
     }
 }
