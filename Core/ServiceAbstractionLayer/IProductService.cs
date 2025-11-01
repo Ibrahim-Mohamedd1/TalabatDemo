@@ -1,4 +1,5 @@
-﻿using Shared.DTOS;
+﻿using Shared;
+using Shared.DTOS;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ namespace ServiceAbstractionLayer
     public interface IProductService
     {
         //GetAllProducts
-        Task<IEnumerable<ProductDto>> GetAllProductAsync();
+        Task<PaginatedResult<ProductDto>> GetAllProductAsync(ProductQueryParams queryParams);
 
         //Get Product By Id
         Task<ProductDto> GetProductByIdAsync(int id);
