@@ -1,10 +1,11 @@
 ﻿using AutoMapper;
 using DomainLayer.Contracts;
-using DomainLayer.Models;
+using DomainLayer.Exceptions;
+using DomainLayer.Models.ProductModel;
 using ServiceAbstractionLayer;
 using ServicesLayer.Specifications;
 using Shared;
-using Shared.DTOS;
+using Shared.DTOS.Product;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -53,6 +54,7 @@ namespace ServicesLayer
             var specs = new ProductWithBrandAndTypeSpecifications(id);
 
             var product = await _unitOfWork.GetRepository<Product, int>().GetByIDAsync(specs);
+            if (product is null) throw new ProductNotFoundException(id);
             return _mapper.Map<ProductDto>(product);
         }
     }

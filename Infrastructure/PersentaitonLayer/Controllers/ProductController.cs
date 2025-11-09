@@ -1,14 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ServiceAbstractionLayer;
 using Shared;
-using Shared.DTOS;
+using Shared.DTOS.Product;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PersentaitonLayer
+namespace PersentaitonLayer.Controllers
 {
     [ApiController]
     [Route("api/[Controller]")]

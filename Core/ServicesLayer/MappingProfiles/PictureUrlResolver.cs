@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
-using DomainLayer.Models;
+using DomainLayer.Models.ProductModel;
 using Microsoft.Extensions.Configuration;
-using Shared.DTOS;
+using Shared.DTOS.Product;
 using System;
 using System.Collections.Generic;
 using System.Linq;

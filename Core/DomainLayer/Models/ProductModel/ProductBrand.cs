@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Shared.DTOS
+namespace DomainLayer.Models.ProductModel
 {
-    public class BrandDto
+    public class ProductBrand : BaseEntity<int>
     {
-        public int Id { get; set; }
         public string Name { get; set; } = null!;
+
     }
 }

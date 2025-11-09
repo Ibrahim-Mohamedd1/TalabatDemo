@@ -1,5 +1,5 @@
 ﻿using DomainLayer.Contracts;
-using DomainLayer.Models;
+using DomainLayer.Models.ProductModel;
 using Microsoft.EntityFrameworkCore;
 using PersistenceLayer.Data;
 using System;

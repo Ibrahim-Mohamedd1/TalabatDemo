@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Shared.DTOS
+namespace Shared.DTOS.Product
 {
-    public class TypeDto
+    public class BrandDto
     {
         public int Id { get; set; }
         public string Name { get; set; } = null!;

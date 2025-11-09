@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
-using DomainLayer.Models;
-using Shared.DTOS;
+using DomainLayer.Models.ProductModel;
+using Shared.DTOS.Product;
 using System;
 using System.Collections.Generic;
 using System.Linq;
