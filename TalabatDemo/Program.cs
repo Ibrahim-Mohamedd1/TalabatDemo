@@ -1,14 +1,25 @@
 
 using DomainLayer.Contracts;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens.Experimental;
 using PersistenceLayer;
 using PersistenceLayer.Data;
+using PersistenceLayer.Repositories;
+using ServiceAbstractionLayer;
+using ServicesLayer;
+using ServicesLayer.MappingProfiles;
+using Shared.ErrorModels;
+using TalabatDemo.CustomMiddleWares;
+using TalabatDemo.Extentions;
+using TalabatDemo.Factories;
+using ValidationError = Shared.ErrorModels.ValidationError;
 
 namespace TalabatDemo
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -16,42 +27,50 @@ namespace TalabatDemo
 
             #region Add services to the container.
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            builder.Services.AddSwaggerService();
 
-            builder.Services.AddDbContext<StoreDbContext>(options =>
-            {
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-            });
 
-            builder.Services.AddScoped<IDataSeeding, DataSeeding>();
+
+            #region Register User-Defined Services
+            #region MappingRegister
+            //builder.Services.AddAutoMapper(p => p.AddProfile(new ProductProfile()));
+            //builder.Services.AddAutoMapper(p => p.AddProfiles(new ProductProfile()));
+            //builder.Services.AddAutoMapper(typeof(ServiceLayerAssemblyReference).Assembly); //Prev Version 
+            #endregion
+
+
+            builder.Services.AddInfraStructerService(builder.Configuration);
+            builder.Services.AddApplicationServices();
+            builder.Services.AddWebApplicationServices();
+            #endregion
+
 
             #endregion
 
             var app = builder.Build();
 
-            using var scope = app.Services.CreateScope();
-            var seedObj = scope.ServiceProvider.GetRequiredService<IDataSeeding>();
-            seedObj.DataSeed();
+            await app.SeedDatabaseAsync();
+            
+            #region Configure the HTTP request pipeline.
 
+            app.UseCustomExceptionMiddleWare();
 
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
-            }
+            } 
+            
 
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
 
-
+            app.UseStaticFiles();
             app.MapControllers();
 
             app.Run();
-
+            #endregion
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿using DomainLayer.Contracts;
-using DomainLayer.Models;
+using DomainLayer.Models.ProductModel;
 using Microsoft.EntityFrameworkCore;
 using PersistenceLayer.Data;
 using System;
@@ -13,56 +13,59 @@ namespace PersistenceLayer
 {
     public class DataSeeding(StoreDbContext _storeDbContext) : IDataSeeding
     {
-        public void DataSeed()
+        public async Task DataSeedAsync()
         {
             try
             {
-                if (_storeDbContext.Database.GetPendingMigrations().Any())
+                //Production
+                if ((await _storeDbContext.Database.GetPendingMigrationsAsync()).Any())
                 {
-                    _storeDbContext.Database.Migrate();
+                   await _storeDbContext.Database.MigrateAsync();
                 }
 
 
                 //ProductBrands
                 if (!_storeDbContext.productBrands.Any())
                 {
-                    var productBrandsData = File.ReadAllText(@"..\Infrastructure\PersistenceLayer\Data\\DataSeed\brands.json");
-                    //Convert String TO C# Object
+                    //var productBrandsData = await File.ReadAllTextAsync(@"..\Infrastructure\PersistenceLayer\Data\\DataSeed\brands.json");
+                    var productBrandsData = File.OpenRead(@"..\Infrastructure\PersistenceLayer\Data\\DataSeed\brands.json");                    //Convert String TO C# Object
 
-                    var brands = JsonSerializer.Deserialize<List<ProductBrand>>(productBrandsData);
+                    var brands = await JsonSerializer.DeserializeAsync<List<ProductBrand>>(productBrandsData);
 
                     if (brands is not null && brands.Any())
                     {
-                        _storeDbContext.productBrands.AddRange(brands);
+                       await _storeDbContext.productBrands.AddRangeAsync(brands);
                     }
                 }
                 //ProductTyps
                 if (!_storeDbContext.productTypes.Any())
                 {
-                    var productTypesData = File.ReadAllText(@"..\Infrastructure\PersistenceLayer\Data\\DataSeed\types.json");
+                    var productTypesData = File.OpenRead(@"..\Infrastructure\PersistenceLayer\Data\\DataSeed\types.json");
                     //Convert String TO C# Object
 
-                    var types = JsonSerializer.Deserialize<List<ProductType>>(productTypesData);
+                    var types = await JsonSerializer.DeserializeAsync<List<ProductType>>(productTypesData);
 
                     if (types is not null && types.Any())
                     {
-                        _storeDbContext.productTypes.AddRange(types);
+                       await _storeDbContext.productTypes.AddRangeAsync(types);
                     }
                 }
                 //Products
                 if (!_storeDbContext.products.Any())
                 {
-                    var productsData = File.ReadAllText(@"..\Infrastructure\PersistenceLayer\Data\\DataSeed\products.json");
+                    var productsData = File.OpenRead(@"..\Infrastructure\PersistenceLayer\Data\\DataSeed\products.json");
                     //Convert String TO C# Object
 
-                    var products = JsonSerializer.Deserialize<List<Product>>(productsData);
+                    var products = await JsonSerializer.DeserializeAsync<List<Product>>(productsData);
 
                     if (products is not null && products.Any())
                     {
-                        _storeDbContext.products.AddRange(products);
+                       await _storeDbContext.products.AddRangeAsync(products);
                     }
                 }
-                _storeDbContext.SaveChanges();
+                
+                
+               await _storeDbContext.SaveChangesAsync();
             }
             catch (Exception)
             {

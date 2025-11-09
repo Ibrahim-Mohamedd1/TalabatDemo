@@ -4,11 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DomainLayer.Models
+namespace ServicesLayer
 {
-    public class ProductType : BaseEntity<int>
+    public class ServiceLayerAssemblyReference
     {
-        public string Name { get; set; } = null!;
-
     }
 }
