@@ -1,4 +1,5 @@
 ﻿using DomainLayer.Exceptions;
+using Microsoft.AspNetCore.Http;
 using Shared.ErrorModels;
 using System.Text.Json;
 
@@ -33,23 +34,36 @@ namespace TalabatDemo.CustomMiddleWares
 
         private static async Task HandleExcepyionAsync(HttpContext httpContext, Exception ex)
         {
-            //Set Status Code Dor Response
-            httpContext.Response.StatusCode = ex switch
-            {
-                NotFoundException => StatusCodes.Status404NotFound,
-                _ => StatusCodes.Status500InternalServerError
-            };
 
             //Create Response Object
             var response = new ErrorToReturn()
             {
-                StatusCode = httpContext.Response.StatusCode,
                 ErrorMessage = ex.Message
             };
+
+
+            //Set Status Code Dor Response
+            httpContext.Response.StatusCode = ex switch
+            {
+                NotFoundException => StatusCodes.Status404NotFound,
+                UnauthorizedException => StatusCodes.Status401Unauthorized,
+                BadRequestException badRequestEx => GeTBadRequestErrors(badRequestEx , response),
+                _ => StatusCodes.Status500InternalServerError
+            };
+            response.StatusCode = httpContext.Response.StatusCode;
+
+
+            
             //Return Object As Json
             await httpContext.Response.WriteAsJsonAsync(response);
         }
 
+
+        private static int GeTBadRequestErrors(BadRequestException badRequestException , ErrorToReturn response)
+        {
+            response.Errors = badRequestException.Errors;
+            return StatusCodes.Status400BadRequest;
+        }
         private static async Task HandleNotFoundEndPointAsync(HttpContext httpContext)
         {
             if (httpContext.Response.StatusCode == StatusCodes.Status404NotFound)

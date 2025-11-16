@@ -1,5 +1,7 @@
 ﻿using DomainLayer.Contracts;
+using DomainLayer.Models.IdentityModels;
 using DomainLayer.Models.ProductModel;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PersistenceLayer.Data;
 using System;
@@ -11,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace PersistenceLayer
 {
-    public class DataSeeding(StoreDbContext _storeDbContext) : IDataSeeding
+    public class DataSeeding(StoreDbContext _storeDbContext , UserManager<ApplicationUser> _userManager , RoleManager<IdentityRole> _roleManager) : IDataSeeding
     {
         public async Task DataSeedAsync()
         {
@@ -75,6 +77,46 @@ namespace PersistenceLayer
 
 
 
+        }
+
+        public async Task IdentityDataSeedAsync()
+        {
+            try
+            {
+                if (!_roleManager.Roles.Any())
+                {
+                    await _roleManager.CreateAsync(new IdentityRole("Admin"));
+                    await _roleManager.CreateAsync(new IdentityRole("SuperAdmin"));
+                }
+                if (!_userManager.Users.Any())
+                {
+                    var user01 = new ApplicationUser()
+                    {
+                        Email = "omarsoliman@gmail.com",
+                        DisplayName = "omar soliman",
+                        PhoneNumber = "01027712191",
+                        UserName = "omarsoliman"
+                    };
+                    var user02 = new ApplicationUser()
+                    {
+                        Email = "salmamohmed@gmail.com",
+                        DisplayName = "salma mohamed",
+                        PhoneNumber = "01029912191",
+                        UserName = "salmamohamed"
+                    };
+
+                    await _userManager.CreateAsync(user01, "P@ssw0rd");
+                    await _userManager.CreateAsync(user02, "P@ssw0rd");
+
+                    await _userManager.AddToRoleAsync(user01, "Admin");
+                    await _userManager.AddToRoleAsync(user02, "SuperAdmin");
+                }
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
         }
     }
 }
