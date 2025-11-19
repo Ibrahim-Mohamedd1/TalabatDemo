@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ServicesLayer.Specifications
+namespace ServicesLayer.Specifications.ProductModuleSpecifications
 {
     public class ProductCountSpecifications : BaseSpecifications<Product , int>
     {

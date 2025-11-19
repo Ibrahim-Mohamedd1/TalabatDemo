@@ -4,6 +4,7 @@ using DomainLayer.Exceptions;
 using DomainLayer.Models.ProductModel;
 using ServiceAbstractionLayer;
 using ServicesLayer.Specifications;
+using ServicesLayer.Specifications.ProductModuleSpecifications;
 using Shared;
 using Shared.DTOS.Product;
 using System;

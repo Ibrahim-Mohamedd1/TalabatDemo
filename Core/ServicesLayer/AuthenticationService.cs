@@ -41,7 +41,10 @@ namespace ServicesLayer
 
         public async Task<AddressDto> GetCurrentUserAddress(string email)
         {
-            var user = await _userManager.Users.Include(u => u.Address).FirstOrDefaultAsync() ?? throw new UserNotFoundException(email);
+            var user = await _userManager.Users
+                .Include(u => u.Address)
+                .FirstOrDefaultAsync(u=>u.Email==email) ??
+                 throw new UserNotFoundException(email);
 
             if (user.Address is not null)
                 return _mapper.Map<AddressDto>(user.Address);

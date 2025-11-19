@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ServicesLayer.Specifications
+namespace ServicesLayer.Specifications.ProductModuleSpecifications
 {
     internal class ProductWithBrandAndTypeSpecifications : BaseSpecifications<Product,int>
     {

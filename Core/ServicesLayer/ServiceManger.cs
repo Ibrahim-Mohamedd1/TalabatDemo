@@ -29,5 +29,9 @@ namespace ServicesLayer
         private readonly Lazy<IAuthenticationService> _lazyAuthenticationService
                     = new Lazy<IAuthenticationService>(() => new AuthenticationService(userManager , _configuration , _mapper));
         public IAuthenticationService AuthenticationService => _lazyAuthenticationService.Value;
+
+        private readonly Lazy<IOrderService> _lazyOrderService
+                    = new Lazy<IOrderService>(() => new OrderService(_mapper, _basketRepository, _unitOfWork));
+        public IOrderService OrderService => _lazyOrderService.Value;
     }
 }

@@ -1,5 +1,6 @@
 ﻿using DomainLayer.Contracts;
 using DomainLayer.Models.IdentityModels;
+using DomainLayer.Models.OrderModels;
 using DomainLayer.Models.ProductModel;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -65,9 +66,22 @@ namespace PersistenceLayer
                        await _storeDbContext.products.AddRangeAsync(products);
                     }
                 }
-                
-                
-               await _storeDbContext.SaveChangesAsync();
+
+                if (!_storeDbContext.Set<DeliveryMethod>().Any())
+                {
+                    var deliveryMethods = File.OpenRead(@"..\Infrastructure\PersistenceLayer\Data\\DataSeed\delivery.json");
+                    //Convert String TO C# Object
+
+                    var deliveryMethodsObjs = await JsonSerializer.DeserializeAsync<List<Product>>(deliveryMethods);
+
+                    if (deliveryMethodsObjs is not null && deliveryMethodsObjs.Any())
+                    {
+                        await _storeDbContext.products.AddRangeAsync(deliveryMethodsObjs);
+                    }
+                }
+
+
+                await _storeDbContext.SaveChangesAsync();
             }
             catch (Exception)
             {
